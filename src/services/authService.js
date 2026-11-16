@@ -10,11 +10,11 @@ export const loginUser = async (data) => {
   return response.data;
 };
 
-// Fetch latest user information from backend
-export const getUserById = async (id) => {
-  const response = await api.get(`/auth/get/user/${id}`);
-  return response.data;
-};
+// // Fetch latest user information from backend
+// export const getUserById = async (id) => {
+//   const response = await api.get(`/auth/get/user/${id}`);
+//   return response.data;
+// };
 export const updateProfile = async (id, data) => {
   const response = await api.put(`/auth/updateuser/${id}`, data);
   return response.data;
