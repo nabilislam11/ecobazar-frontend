@@ -9,8 +9,14 @@ export const loginUser = async (data) => {
   const response = await api.post("/auth/login", data);
   return response.data;
 };
+
+// Fetch latest user information from backend
+export const getUserById = async (id) => {
+  const response = await api.get(`/auth/get/user/${id}`);
+  return response.data;
+};
 export const updateProfile = async (id, data) => {
-  const response = await api.put(`/auth/updateuser/${id} `, data);
+  const response = await api.put(`/auth/updateuser/${id}`, data);
   return response.data;
 };
 export const forgotPassword = async (email) => {

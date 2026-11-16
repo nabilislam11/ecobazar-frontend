@@ -1,9 +1,10 @@
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
-import { updateProfile } from '../../services/authService';
+import { updateProfile, getUserById } from '../../services/authService';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
+
 
 export default function Profile() {
   const { user, setUser } = useAuth();
@@ -11,34 +12,103 @@ export default function Profile() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { isSubmitting },
   } = useForm({
-    defaultValues: user,
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phoneNumber: "",
+      country: "",
+      state: "",
+      city: "",
+      postalCode: "",
+      address: "",
+    },
   });
+
+  // Fetch latest profile whenever Profile page opens
+  useEffect(() => {
+    const fetchLatestProfile = async () => {
+      if (!user?._id) return;
+
+      try {
+        const response = await getUserById(user._id);
+
+        if (!response?.success || !response?.userData) {
+          throw new Error("Could not fetch latest profile.");
+        }
+
+        const latestUser = response.userData;
+
+        setUser(latestUser);
+
+        localStorage.setItem(
+          "ecobazar_user",
+          JSON.stringify(latestUser)
+        );
+
+        reset(latestUser);
+
+      } catch (error) {
+        console.error("Profile fetch error:", error);
+
+        toast.error(
+          error.response?.data?.message ||
+          "Failed to load latest profile"
+        );
+      }
+    };
+
+    fetchLatestProfile();
+  }, [user?._id, reset, setUser]);
 
   const onSubmit = async (data) => {
     try {
+      if (!data.phoneNumber?.trim()) {
+        toast.error("Phone number is required");
+        return;
+      }
+
       const response = await updateProfile(user._id, data);
 
-      console.log('Updated user:', response);
+      if (!response?.success || !response?.userData) {
+        throw new Error(
+          response?.message || "Profile update failed"
+        );
+      }
 
-      // Update React state
-      setUser(response.userData);
+      const updatedUser = response.userData;
+
+      // Update AuthContext
+      setUser(updatedUser);
 
       // Update localStorage
       localStorage.setItem(
-        'ecobazar_user',
-        JSON.stringify(response.userData)
+        "ecobazar_user",
+        JSON.stringify(updatedUser)
       );
-      toast.success('Profile updated successfully');
+
+      // Update React Hook Form fields
+      reset(updatedUser);
+
+      toast.success("Profile updated successfully");
+
     } catch (error) {
-      console.error('Profile update error:', error);
+      console.error(
+        "Profile update error:",
+        error.response?.data || error
+      );
+
       toast.error(
         error.response?.data?.message ||
-        'Failed to update profile'
+        error.message ||
+        "Failed to update profile"
       );
     }
   };
+
   return (
     <div className="rounded-lg border border-gray-100 p-6">
       <h1 className="mb-6 text-xl font-semibold text-gray-900">
