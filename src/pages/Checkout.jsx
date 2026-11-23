@@ -25,7 +25,8 @@ export default function Checkout() {
     defaultValues: {
       firstName: user?.firstName || "",
       lastName: user?.lastName || "",
-      email: user?.email || ""
+      email: user?.email || "",
+      phone: user?.phoneNumber || ""
     }
   });
 
@@ -198,7 +199,7 @@ export default function Checkout() {
               error={errors.firstName && "Required"}
             />
             <Input label="Last Name" {...register('lastName', { required: true })} error={errors.lastName && 'Required'} />
-            <Input label="Email" type="email" {...register('email', { required: true })} error={errors.email && 'Required'} />
+            <Input label="Email" disabled stype="email" {...register('email', { required: true })} error={errors.email && 'Required'} />
             <Input label="Phone" type="tel" {...register('phone', { required: true })} error={errors.phone && 'Required'} />
           </div>
         </div>
