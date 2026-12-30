@@ -12,7 +12,6 @@ const links = [
   { to: '/admin/orders', label: 'Orders', icon: ShoppingCart },
   { to: '/admin/customers', label: 'Customers', icon: Users },
   { to: '/admin/reviews', label: 'Reviews', icon: Star },
-  { to: '/admin/blogs', label: 'Blogs', icon: FileText },
   { to: '/admin/coupons', label: 'Coupons', icon: Ticket },
   { to: '/admin/notifications', label: 'Notifications', icon: Bell },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
@@ -31,8 +30,7 @@ export default function AdminSidebar() {
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2.5 text-small ${
-                isActive ? 'bg-success/10 text-success-dark font-medium' : 'text-gray-700 hover:bg-gray-50'
+              `flex items-center gap-3 rounded-lg px-3 py-2.5 text-small ${isActive ? 'bg-success/10 text-success-dark font-medium' : 'text-gray-700 hover:bg-gray-50'
               }`
             }
           >
